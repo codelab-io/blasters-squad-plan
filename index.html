@@ -237,7 +237,7 @@ body.locked{overflow:hidden}
 <section id="news" class="reveal" aria-labelledby="news-title"><div class="shead"><h2 id="news-title">Live News</h2><p><span class="news-live-tag">Live</span><br>Latest Kerala Blasters headlines. <span id="newsStamp">Feed updated: —</span></p></div>
 <div id="newsFeed"><div class="news-fallback">Loading the latest headlines…</div></div></section>
 </div></main>
-<div class="wrap"><footer><strong>Updated 11 Dec 2026, morning</strong><span>Kerala Blasters FC · ISL 2026–27</span></footer></div>
+<div class="wrap"><footer><strong>Updated 11 Dec 2026, evening</strong><span>Kerala Blasters FC · ISL 2026–27</span></footer></div>
 <div class="modal" id="playerModal" aria-hidden="true" role="dialog" aria-modal="true"><article class="pcard"><div class="pcard-head"><div class="pos" id="mPos"></div><h3 id="mName"></h3><button class="close" type="button" data-close aria-label="Close">×</button></div><div class="pdata"><div><span>Shirt</span><strong id="mShirt"></strong></div><div><span>Nationality</span><strong id="mNat"></strong></div><div><span>Status</span><strong id="mStatus"></strong></div></div><div class="prole"><p id="mRole"></p></div></article></div>
 <div class="modal" id="pickModal" aria-hidden="true" role="dialog" aria-modal="true"><article class="pcard"><div class="pcard-head"><div class="pos" id="pickPos"></div><h3>Pick a player</h3><button class="close" type="button" data-close aria-label="Close picker">×</button></div><div class="pick-list" id="pickList"></div></article></div>
 <button class="chat-toggle" id="chatToggle" type="button" aria-expanded="false" aria-controls="chatPanel" aria-label="Open squad assistant chat">
@@ -272,7 +272,7 @@ var KBFC_KB = {
   meta: {
     club: "Kerala Blasters FC",
     season: "2026–27 Indian Super League",
-    updated: "11 Dec 2026, morning"
+    updated: "11 Dec 2026, evening"
   },
   club: {
     name: "Kerala Blasters FC",
@@ -385,6 +385,7 @@ var KBFC_KB = {
     ]
   },
   latestUpdates: [
+    { dateLabel: "11 Dec 2026, evening", category: "Injury / press conference (verified)", text: "Momo Yansané pulled a hamstring during Kerala Blasters' 1-1 draw with Sporting Club Delhi in Kochi on 10 Dec 2026 — he came on in the 65th minute and had to be replaced minutes later (Andre Green on, 77'/78'). This is corroborated by Khel Now (10 Dec 2026, 22:52 IST) and The Week (11 Dec 2026). In the same post-match press conference, Ashley Westwood said the substitutes did not produce / have not been inspiring, that he must be more selective about who he puts on and when and cannot keep gambling for a team aiming for the top six, possibly top four or top two — he has to be 100% sure; Korou Singh came on but did not produce / did not affect the game much in one-on-one situations. Westwood said the points tally is fairly good, with two more games to come — Punjab FC (home, Mon 14 Dec 2026, 19:30 IST, Kochi) and Odisha FC (away, 20 Dec 2026) — and that with good performances/results the Blasters can stay unbeaten. Kerala Blasters remain 6th on 12 points from 7 games." },
     { dateLabel: "11 Dec 2026, morning", category: "Press conference (verified)", text: "Post-match press conference (after Kerala Blasters FC 1-1 Sporting Club Delhi, Kochi, 10 Dec 2026): head coach Ashley Westwood again questioned Mohammed Sanan's fitness and mentality. Sanan was substituted at half-time. Westwood said Sanan \"can't run after 45 minutes\" and \"literally can't move after 45-50 minutes\", adding \"It is evident that he blows up. He is not fit enough. To get fit, you have got to be ruthless because you have got to push yourself.\" Westwood also said Sanan is a \"laid-back character\" who is \"happy-go-lucky\" and has \"got to be a killer. He has got to be ruthless. I am not quite sure he has got that mentality yet.\" He added that Sanan is young, will learn and get better, and has good peers and good people around him. Sources: Khel Now (10 Dec 2026) and myKhel (11 Dec 2026). Next fixture unchanged: Punjab FC at home, Mon 14 Dec 2026, 19:30 IST, Kochi." },
     { dateLabel: "10 Dec 2026, night", category: "League table (verified)", text: "Chennaiyin FC beat Churchill Brothers SC 4-0 in Chennai on Thursday 10 Dec 2026 (Emmanuel Imanishimwe 9', Nikola Stojanovic 41', Ramon Tanque 54', L. Chawngthu 86'). Chennaiyin move to 15 points from 9 games and 3rd place, ahead of NorthEast United (15 points, 4th) and FC Goa (14 points, 5th). Kerala Blasters, who drew 1-1 with SC Delhi earlier today, end the night 6th on 12 points from 7 games (W3 D3 L1, GF 11, GA 8, GD +3). Next fixture unchanged: Punjab FC at home, Mon 14 Dec 2026, 19:30 IST, Kochi." },
     { dateLabel: "10 Dec 2026, evening", category: "Match result (verified)", text: "Match result — Kerala Blasters FC 1-1 Sporting Club Delhi (Thursday 10 Dec 2026, ISL, Jawaharlal Nehru Stadium, Kochi): a Manoj Mohammad own goal on 9' put the Blasters ahead; substitute Lamgoulen Hangshing equalised in the 85th minute (assist Carlos Fortes). Full-time confirmed via Sportradar. The draw extends the Blasters' unbeaten run to five matches and takes them to 12 points from 7 games (W3 D3 L1, GF 11, GA 8, GD +3), level on points with Chennaiyin FC, who play Churchill Brothers later tonight (10 Dec, 7:30 PM IST, Chennai). Next fixture: Punjab FC at home, Mon 14 Dec 2026, 7:30 PM IST, Kochi." },
@@ -830,9 +831,20 @@ document.getElementById("navAssistant").addEventListener("click",function(e){e.p
   }
 
   function stripHtml(html) {
-    var tmp = document.createElement("div");
-    tmp.innerHTML = html || "";
-    return (tmp.textContent || "").replace(/\s+/g, " ").trim();
+    // Strip tags and decode entities as plain text — never parse feed-supplied
+    // markup as live HTML (an <img onerror> in a description must not run).
+    var named = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " ", ndash: "–", mdash: "—", hellip: "…", rsquo: "’", lsquo: "‘", rdquo: "”", ldquo: "“" };
+    var text = String(html == null ? "" : html).replace(/<[^>]*>/g, " ");
+    text = text.replace(/&#x([0-9a-fA-F]+);/g, function (m, hex) {
+      var code = parseInt(hex, 16);
+      return code > 0 && code < 0x110000 ? String.fromCodePoint(code) : m;
+    }).replace(/&#(\d+);/g, function (m, dec) {
+      var code = parseInt(dec, 10);
+      return code > 0 && code < 0x110000 ? String.fromCodePoint(code) : m;
+    }).replace(/&([a-zA-Z]+);/g, function (m, name) {
+      return Object.prototype.hasOwnProperty.call(named, name) ? named[name] : m;
+    });
+    return text.replace(/\s+/g, " ").trim();
   }
   function cleanSummary(rawDesc, headline) {
     var text = stripHtml(rawDesc);
