@@ -1,6 +1,13 @@
 {
     "items": [
         {
+            "published": "2026-12-26T16:02:44+05:30",
+            "source": "India Sports Hub",
+            "summary": "Winter-break review: Blasters sit around the playoff zone with one loss and five draws; league resumes 3 Jan at Bengaluru.",
+            "title": "Bengaluru FC’s Unbeaten Run Puts Them in ISL Title Driving Seat, but East Bengal Could Shake Up the Race",
+            "url": "https://www.indiasportshub.com/articles/bengaluru-fc-s-unbeaten-run-puts-them-in-isl-title-driving-seat-but-east-bengal-could-shake-up-the-race"
+        },
+        {
             "published": "2026-12-25T15:00:42+05:30",
             "source": "Revsportz",
             "summary": "First-leg review praises Westwood's defensive base with Blasters sixth on 14, but says the attack needs more efficiency.",
@@ -74,7 +81,7 @@
             "published": "2026-12-22T23:13:35+05:30",
             "source": "Khelangan",
             "summary": "Final 2026 matchday leaves Blasters sixth on 14; Bengaluru lead on 21 and Goa rise fifth on 18.",
-            "title": "ISL 2026-27: Bengaluru held, FC Goa beat Mohun Bagan \u2014 updated points table",
+            "title": "ISL 2026-27: Bengaluru held, FC Goa beat Mohun Bagan — updated points table",
             "url": "https://www.khelangan.com/article/isl-2026-27-bengaluru-held-fc-goa-beat-mohun-bagan-updated-points-table"
         },
         {
@@ -132,14 +139,7 @@
             "summary": "Mumbai's first win lifts them 11th; Blasters stay sixth on 14 points from nine, completing the top six.",
             "title": "Mumbai City beat Inter Kashi 1-0 to register first ISL 2026-27 win",
             "url": "https://www.khelangan.com/article/mumbai-city-beat-inter-kashi-1-0-to-register-first-isl-2026-27-win"
-        },
-        {
-            "published": "2026-12-21T19:30:00+05:30",
-            "source": "Times of India",
-            "summary": "Odisha end a four-match losing run in Bibiano's debut; Blasters move sixth on 14 points, seven unbeaten.",
-            "title": "Odisha FC end losing streak under new coach Bibiano Fernandes with goalless draw against Kerala Blasters",
-            "url": "https://timesofindia.indiatimes.com/sports/football/top-stories/odisha-fc-end-their-losing-streak-under-new-coach-bibiano-fernandes-with-goalless-draw-against-kerala-blasters/articleshow/136924831.cms"
         }
     ],
-    "updated": "2026-12-25T22:02:31+05:30"
+    "updated": "2026-12-26T17:03:08+05:30"
 }
